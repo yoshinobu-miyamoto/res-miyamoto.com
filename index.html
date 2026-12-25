@@ -209,6 +209,32 @@
     </a>
   </section>
 
+  <!-- ===== NEWS: 航空機スケールモデルキット（折紙パズルのカードの直後 → Claude の公開ページへ） ===== -->
+  <section class="news fade-in delay-5" aria-labelledby="news-kit-title">
+    <div class="news-card kit-card">
+      <span class="kit-media">
+        <span class="news-figure kit-film">
+          <video id="kit-film" src="aircraft-kit/highlight.mp4" poster="aircraft-kit/poster.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="観測機の実寸モデル、離陸場面の再現、1/48 キットの組み立てを続けて見せる無音の動画 / Silent film: the full-size model, a takeoff scene and the 1/48 kit coming together"></video>
+          <button type="button" class="kit-toggle" id="kit-toggle">再生 / Play</button>
+        </span>
+        <span class="kit-stills">
+          <span class="news-figure"><img src="aircraft-kit/parts.webp" width="600" height="450" loading="lazy" alt="キット全部品の分解図 / Exploded view of the kit"></span>
+          <span class="news-figure"><img src="aircraft-kit/canopy.webp" width="600" height="450" loading="lazy" alt="風防を取り付ける手順 / Fitting the canopy"></span>
+          <span class="news-figure"><img src="aircraft-kit/wing.webp" width="600" height="450" loading="lazy" alt="主翼を差し込む手順 / Sliding in the wings"></span>
+        </span>
+      </span>
+      <span class="news-body">
+        <span class="news-eyebrow">Scale Model <span class="news-eyebrow-jp">模型キット</span></span>
+        <span class="news-title" id="news-kit-title" lang="en">Aircraft Scale Model Kit</span>
+        <span class="news-sub" lang="en">made with Claude 3D Builds</span>
+        <span class="news-desc"><span class="nb">ヘリコプターのような</span><span class="nb">キャビンの観測機、</span><span class="nb">シーバード・シーカーを、</span><span class="nb">1/48 の 3D プリント・</span><span class="nb">キットにしました。</span></span>
+        <span class="news-desc-en" lang="en">The Seabird Seeker, an observation aircraft with a helicopter-like cabin, as a 1/48 kit for 3D printing.</span>
+        <a class="news-cta kit-link" href="https://claude.ai/artifact/4zn5sq8B33oSddyqHkvLjz">キットを見る <span class="news-cta-en">View</span> <span aria-hidden="true">&rarr;</span></a>
+        <span class="news-credit">画面上の試作（実物は未印刷）</span>
+      </span>
+    </div>
+  </section>
+
   <!-- ===== STUDIO ===== -->
   <section class="studio fade-in delay-5" aria-labelledby="studio-title">
     <div class="studio-link studio-card">
@@ -566,5 +592,25 @@
   });
 </script>
 
+<script>
+  // 航空機キットのカード：動画は画面に入ったときだけ再生し、動きを減らす設定では自動再生しない
+  (function () {
+    var v = document.getElementById('kit-film'), b = document.getElementById('kit-toggle');
+    if (!v || !b) return;
+    var want = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), visible = false;
+    function label() { b.textContent = v.paused ? '再生 / Play' : '停止 / Pause'; }
+    function sync() {
+      if (want && visible && !document.hidden) { var p = v.play(); if (p) p.catch(label); }
+      else v.pause();
+    }
+    v.addEventListener('play', label);
+    v.addEventListener('pause', label);
+    b.addEventListener('click', function () { want = v.paused; visible = true; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.35 }).observe(v);
+    }
+  })();
+</script>
 </body>
 </html>
