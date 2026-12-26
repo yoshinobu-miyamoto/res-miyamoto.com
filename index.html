@@ -235,6 +235,40 @@
     </div>
   </section>
 
+  <!-- ===== NEWS: グランピング 極小建築（航空機キットのカードの直後 → Claude の公開ページへ） ===== -->
+  <section class="news fade-in delay-5" aria-labelledby="news-micro-title">
+    <a class="news-card" href="https://claude.ai/artifact/NizgsqSCJWB5Aqe5tTe4bw">
+      <!-- 三案の夜景を順に切り替える（PC は正方形、スマホ幅は横長。公開モデルの形から描いたもの） -->
+      <span class="news-figure news-slides" id="micro-slides">
+        <picture class="news-slide is-current">
+          <source media="(max-width: 600px)" srcset="micro-architecture/cards/trio-wide.webp" width="960" height="540">
+          <img src="micro-architecture/cards/trio-sq.webp" width="900" height="900" loading="lazy" alt="月夜の林に並ぶ三つの小屋。左から片流れ、切妻、Aフレーム / Three huts in a moonlit wood: mono-pitch, gable and A-frame">
+        </picture>
+        <picture class="news-slide" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="micro-architecture/cards/a-wide.webp" width="960" height="540">
+          <img src="micro-architecture/cards/a-sq.webp" width="900" height="900" loading="lazy" alt="片流れの小屋の夜景。高窓が光る / The mono-pitch hut at night, its clerestory glowing">
+        </picture>
+        <picture class="news-slide" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="micro-architecture/cards/b-wide.webp" width="960" height="540">
+          <img src="micro-architecture/cards/b-sq.webp" width="900" height="900" loading="lazy" alt="切妻の小屋の夜景。破風と窓に光 / The gable hut at night, light on the gable and window">
+        </picture>
+        <picture class="news-slide" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="micro-architecture/cards/c-wide.webp" width="960" height="540">
+          <img src="micro-architecture/cards/c-sq.webp" width="900" height="900" loading="lazy" alt="Aフレームの小屋の夜景。床の下の光で浮いて見える / The A-frame hut at night, lit from below so it seems to float">
+        </picture>
+      </span>
+      <span class="news-body">
+        <span class="news-eyebrow">Micro-Architecture <span class="news-eyebrow-jp">極小建築</span></span>
+        <span class="news-title" id="news-micro-title" lang="en">Lossless Design</span>
+        <span class="news-sub">グランピング 極小建築 &mdash; <span lang="en">made with Claude 3D Builds</span></span>
+        <span class="news-desc"><span class="nb">同じ定尺材から、</span><span class="nb">形の違う三つの小屋を。</span><span class="nb">先端 AI との対話で設計し、</span><span class="nb">比較と誤りの記録ごと</span><span class="nb">公開する実証です。</span></span>
+        <span class="news-desc-en" lang="en"><span class="nb">Three small timber huts</span> <span class="nb">from the same standard lumber,</span> <span class="nb">designed in dialogue with AI</span> <span class="nb">and published with their comparison</span> <span class="nb">and error log.</span></span>
+        <span class="news-cta">三案を見る <span class="news-cta-en">Compare</span> <span aria-hidden="true">&rarr;</span></span>
+        <span class="news-credit">画面上の設計試案（未建設・建設前に有資格者の審査が必要）<br><span lang="en">Design study, not built; professional review required before construction</span></span>
+      </span>
+    </a>
+  </section>
+
   <!-- ===== STUDIO ===== -->
   <section class="studio fade-in delay-5" aria-labelledby="studio-title">
     <div class="studio-link studio-card">
@@ -565,7 +599,7 @@
 })();
 </script>
 <script>
-  // カード（RES Pavilion・GKOS・折紙パズル）の代表画像を順に切り替える（画面外・タブ非表示では止め、動きを減らす設定では切り替えない）
+  // カード（RES Pavilion・GKOS・折紙パズル・極小建築）の代表画像を順に切り替える（画面外・タブ非表示では止め、動きを減らす設定では切り替えない）
   Array.prototype.forEach.call(document.querySelectorAll('.news-slides'), function (box) {
     var slides = box.querySelectorAll('.news-slide');
     if (slides.length < 2) return;
