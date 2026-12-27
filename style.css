@@ -975,7 +975,8 @@ button.footer-email .en {
 }
 
 /* 極小建築は夜景なので、縁に明るい地色が透けないようにする */
-#micro-slides {
+#micro-slides,
+#wind-slides {
   background: #14171b;
 }
 
