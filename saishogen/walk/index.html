@@ -228,4 +228,5 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({x:me.x,y:me.y,z:me.z,yaw:me.y
 const start=s=>{goTo(PL[0],true);if(s&&typeof s.x==='number'){Object.assign(me,{x:s.x,y:s.y,z:s.z,yaw:s.yaw,eye:s.eye});setP(!!s.p3);for(const o of $('eye').children)o.setAttribute('aria-pressed',+o.dataset.e===me.eye)}$('where').textContent=room();$('load').hidden=true;$('hint').hidden=false;requestAnimationFrame(frame)};
 hot?.ready?hot.ready(start):start(hot?.data);
 window.__walk={setP,me,goTo,PL,tick,step,hit,floorAt,doors,R,U,south,tapAt,cam,put,rub};
-</script></body></html>
+</script><script src="/assets/analytics.js" defer></script>
+</body></html>
