@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>最小限住居 1952 復元考証 — 計算建築史学の試み | Miyamoto</title>
+  <meta name="description" content="増沢洵の自邸「最小限住居」(1952年)を部材からBIM/IFCに組み直し、暮らし・施工・構造・温熱を現代の住宅と比べる、計算建築史学の萌芽研究。A digital reconstruction of Makoto Masuzawa's Minimum House (1952).">
+  <meta property="og:title" content="最小限住居 1952 復元考証 — The Minimum House, Reconstructed">
+  <meta property="og:description" content="1952年の9坪の家を部材から組み直し、計算にかけ、現代の住宅と比べる。">
+  <meta property="og:image" content="https://res-miyamoto.com/saishogen/cards/house-wide.webp">
+  <meta property="og:url" content="https://res-miyamoto.com/saishogen/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Noto+Serif+JP:wght@400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../gkos/page.css">
+  <link rel="stylesheet" href="page.css">
+
+  <script>
+    // 表示言語を本文の描画前に決める（?lang= → 前回の選択 → ブラウザの言語）。GKOS のページと同じ設定を共有する
+    (function () {
+      var l = null;
+      try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+      if (l !== 'ja' && l !== 'en') { try { l = localStorage.getItem('gkos_lang'); } catch (e) {} }
+      if (l !== 'ja' && l !== 'en') { l = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en'; }
+      document.documentElement.setAttribute('data-lang', l);
+      document.documentElement.lang = l;
+    })();
+  </script>
+</head>
+<body>
+
+  <nav class="gk-nav" aria-label="Site">
+    <a class="gk-back" href="../">&larr; <span class="gk-nav-brand">RES Miyamoto</span></a>
+    <div class="gk-lang" role="group" aria-label="Language / 言語">
+      <button type="button" data-set-lang="ja" lang="ja">日本語</button>
+      <button type="button" data-set-lang="en" lang="en">English</button>
+    </div>
+  </nav>
+
+  <header class="gk-header">
+    <p class="studio-eyebrow"><span class="ja">計算建築史学</span><span class="en">Computational Architectural History</span></p>
+    <h1 class="sg-title"><span class="ja">最小限住居 1952</span><span class="en">The Minimum House, 1952</span></h1>
+    <p class="gk-fullname"><span class="ja">増沢洵自邸の復元考証</span><span class="en">A reconstruction of Makoto Masuzawa’s own house</span></p>
+    <p class="gk-lead"><span class="ja"><span class="nb">九坪の家を、部材から組み直し、</span><span class="nb">歩き、建て、計算して、</span><span class="nb">今の家と比べる。</span></span><span class="en"><span class="nb">Rebuilt part by part, walked through, tested,</span> <span class="nb">and compared with the houses of today.</span></span></p>
+  </header>
+
+  <section class="gk-section" aria-labelledby="s-film">
+    <h2 class="gk-heading" id="s-film"><span class="ja">1952年の暮らし</span><span class="en">Life in 1952</span></h2>
+    <figure class="sg-fig" style="margin-top:0"><video controls playsinline preload="none" poster="media/film-poster.webp" width="1280" height="720" src="media/film.mp4"></video><figcaption><span class="ja">前庭、砂場、居間、障子、台所、吹抜、階段、書斎、食卓、夕暮れの10場面。57秒、音なし。建物は復元モデルから描き、人物の動きは生成AIで作りました。人物は架空で、実在の家族を写したものではありません。</span><span class="en">Ten scenes, 57 seconds, silent. The building is rendered from the reconstruction; the people were animated with generative AI. They are fictional and do not portray the real family.</span></figcaption></figure>
+  </section>
+  <section class="gk-section" aria-labelledby="s-what">
+    <h2 class="gk-heading" id="s-what"><span class="ja">計算建築史学の試み</span><span class="en">Towards computational architectural history</span></h2>
+    <p><span class="ja">「最小限住居」は、建築家・増沢洵が1952年に建てた、建坪9坪の自邸です。3間四方の平面に、3坪の吹抜と南の大きな開口を持つ、戦後の小住宅の代表作です。</span><span class="en">The Minimum House was built in 1952 by the architect Makoto Masuzawa for his own family: three ken square, nine tsubo (about 30 m²) in plan, with a double-height void behind a large south opening. It is a landmark of Japan's postwar small houses.</span></p><p><span class="ja">歴史の中の建築を、図面や写真で見るだけでなく、部材から組み直して計算にかける。そして現代の建築と同じ条件に置いて比べる。この方法を、ここでは<strong>計算建築史学</strong>と呼びます。このページは、その萌芽的な研究例です。</span><span class="en">What if a historic building could be rebuilt part by part, put through calculation, and set beside present-day buildings on equal terms? We call this approach <strong>computational architectural history</strong>. This page is an early, exploratory example.</span></p><p><span class="ja">歴史的建築のBIM化(HBIM)には、保存や記録を中心に多くの先行研究があります。この試みでは、部材の一つひとつに「何を根拠にそう復元したか」を持たせ、推定を隠さないことと、現代の仕様との比較を重んじました。</span><span class="en">Historic BIM (HBIM) already has a substantial literature, much of it on conservation and documentation. Here the emphasis is on recording the evidence for every part, leaving conjecture visible, and comparing with present-day specifications.</span></p><ol class="sg-steps"><li><b><span class="ja">読む</span><span class="en">Read</span></b><span class="ja">1952年に公刊された図面と当時の写真から寸法を読む</span><span class="en">Dimensions are read from drawings published in 1952 and period photographs</span></li><li><b><span class="ja">組む</span><span class="en">Assemble</span></b><span class="ja">部材1,861点を、根拠を付けてBIMに組み、IFC4で書き出す</span><span class="en">1,861 parts, each with its evidence, become a BIM model exported as IFC4</span></li><li><b><span class="ja">確かめる</span><span class="en">Test</span></b><span class="ja">同じ部材表から、施工・構造・温熱を計算し、暮らしを描く</span><span class="en">From the same parts: construction, structure, heat, and daily life</span></li><li><b><span class="ja">比べる</span><span class="en">Compare</span></b><span class="ja">同じ形を今の仕様にした場合と、同じ条件で比べる</span><span class="en">The same form in present-day specification, under identical conditions</span></li></ol><ul class="voyage-figures" style="margin-top:1.6rem"><li><span class="vf-num">779</span><span class="vf-label"><span class="ja">文字寸法</span><span class="en">Written</span></span><span class="vf-note"><span class="ja">図面に書かれた寸法</span><span class="en">dimension on the 1952 drawing</span></span></li><li><span class="vf-num">433</span><span class="vf-label"><span class="ja">測定</span><span class="en">Measured</span></span><span class="vf-note"><span class="ja">図の上で測った寸法</span><span class="en">scaled from the drawings</span></span></li><li><span class="vf-num">443</span><span class="vf-label"><span class="ja">写真</span><span class="en">Photographed</span></span><span class="vf-note"><span class="ja">当時の写真による</span><span class="en">from period photographs</span></span></li><li><span class="vf-num">206</span><span class="vf-label"><span class="ja">推定</span><span class="en">Conjectured</span></span><span class="vf-note"><span class="ja">資料がない所</span><span class="en">no evidence survives</span></span></li></ul><p class="sg-open"><span class="ja">部材1,861点の、復元の根拠の内訳。</span><span class="en">Evidence for the 1,861 reconstructed parts.</span></p>
+  </section>
+  <section class="gk-section" aria-labelledby="s-walk">
+    <h2 class="gk-heading" id="s-walk"><span class="ja">歩いて確かめる</span><span class="en">Walk through it</span></h2>
+    <p><span class="ja">一人称で家の中と外を歩けます。居間から吹抜を見上げ、階段を上って書斎へ。障子や窓は押すと動き、季節と時刻で日の入り方が変わります。</span><span class="en">Walk inside and out in first person: look up through the void, climb the stair to the study. Shoji and windows slide when pressed, and sunlight follows the season and hour.</span></p><div class="sg-walk" id="walk"><img src="media/walk-poster.webp" loading="lazy" alt="歩行体験の画面。居間から食卓と台所を見る / Walkthrough view of the dining table and kitchen"><button type="button"><span class="ja">歩きはじめる</span><span class="en">Start walking</span></button></div><p class="sg-open"><span class="ja">約12 MBを読み込みます。画面の表示は日本語と英語を切り替えられます。<a href="walk/">全画面で開く</a></span><span class="en">Loads about 12 MB. On-screen text switches between English and Japanese. <a href="walk/">Open full screen</a></span></p>
+  </section>
+  <section class="gk-section" aria-labelledby="s-build">
+    <h2 class="gk-heading" id="s-build"><span class="ja">建てる過程</span><span class="en">How it was built</span></h2>
+    <p><span class="ja">部材を16の工程に割り付け、基礎から竣工までを立体で組み直しました。順序と日数は、当時の大工の仕事についての資料からの推定です。</span><span class="en">The parts are assigned to sixteen stages, from footings to completion. Sequence and durations are estimates based on sources on carpentry practice of the time.</span></p><figure class="sg-fig"><video controls muted playsinline preload="none" poster="media/kotei-poster.webp" width="1280" height="720" src="media/kotei.mp4"></video><figcaption><span class="ja">Claude 3D Builds で作った施工過程モデルの画面。約34秒、音なし。工程ごとに加わる材を濃く示しています。竣工のあとは、喜ぶ家族へ寄り、建物を見上げて終わります。人物は大きさの目安を兼ねた架空の人形です。</span><span class="en">Screen capture of the construction model made with Claude 3D Builds. About 34 seconds, silent. Parts added at each stage are shown solid. After completion the view closes in on the rejoicing family and ends looking up at the house. The figures are fictional and also give a sense of scale.</span></figcaption></figure>
+  </section>
+  <section class="gk-section" aria-labelledby="s-str">
+    <h2 class="gk-heading" id="s-str"><span class="ja">骨組と、その強さ</span><span class="en">The frame and its strength</span></h2>
+    <p><span class="ja">径4寸(121 mm)の杉丸太12本を通し柱に、梁を柱の側面で受ける軽い骨組です。基礎より上の重さは約37 kN。同じ形を現代の標準的な仕様で建てた場合の、約3割しかありません。</span><span class="en">Twelve cedar-log posts, 121 mm across, run the full height and carry the beams at their sides. Above its foundation the house weighs about 37 kN, roughly 30% of the same form built to a present-day standard specification.</span></p><div class="sg-mid"><figure class="sg-fig"><div class="sg-paper"><img src="media/frame.webp" width="1300" height="1147" loading="lazy" alt="軸組の等角図 / Isometric of the timber frame"></div><figcaption><span class="ja">軸組の立体図(南西から)。細い赤の線は径9 mmの鉄筋ブレース。</span><span class="en">Structural frame from the south-west. Thin red lines: 9 mm steel rod bracing.</span></figcaption></figure></div><figure class="sg-fig"><div class="sg-paper"><img src="media/weight.webp" width="1600" height="819" loading="lazy" alt="自重と水平力の比較 / Dead load and lateral force compared"></div><figcaption><span class="ja">左: 自重。右: 1階にかかる水平力。軽い原型では風が、重い現代の仕様では地震が設計を決めます。</span><span class="en">Left: dead load. Right: lateral force on the ground floor. Wind governs the light original; earthquakes govern the heavier modern version.</span></figcaption></figure><p style="margin-top:1.6rem"><span class="ja">現行の基準のものさしを当てると、重さを支えることには余裕がありました(検定比の最大0.80。1.0が許容値)。一方、現行の設計用の強い風には、北面1階の筋違(1.39)など3か所が許容値を超えます。地震では部材は許容値に収まりますが、1階の傾きは1/106で、今の限度1/200を超えます。原型の弱さは「耐震性の不足」よりも、まず風に対する壁の少なさにあります。</span><span class="en">Measured against current standards, the frame carries its vertical loads with margin (highest demand ratio 0.80, where 1.0 is the limit). Under design wind, three members exceed the limit, the worst being the north ground-floor brace at 1.39. Under earthquake load the members stay within limits, but the ground floor leans 1/106, beyond today’s 1/200 limit. Its weakness is first a shortage of walls against wind, rather than earthquake.</span></p><figure class="sg-fig"><div class="sg-paper"><img src="media/ratio.webp" width="1600" height="767" loading="lazy" alt="検定比の立体図 / Demand ratios on the frame"></div><figcaption><span class="ja">部材の検定比。左は骨組と筋違だけ、右は板や面材の効きも見込んだ計算。赤は1.0を超える部材。</span><span class="en">Demand ratios. Left: frame and braces only. Right: including the boards and panels. Red exceeds 1.0.</span></figcaption></figure><figure class="sg-fig"><div class="sg-paper"><img src="media/drift.webp" width="1600" height="1568" loading="lazy" alt="変形の立体図 / Deformed frame"></div><figcaption><span class="ja">地震と風で骨組がどう傾くか(変形は10倍に拡大)。</span><span class="en">How the frame leans under earthquake and wind (deformation ×10).</span></figcaption></figure><p class="sg-open"><span class="ja">1952年の家を今の基準で測った比較で、当時の設計や施工の適否を判定するものではありません。</span><span class="en">This compares a 1952 house with today's yardstick; it is not a judgement on the original design or construction.</span></p>
+  </section>
+  <section class="gk-section" aria-labelledby="s-heat">
+    <h2 class="gk-heading" id="s-heat"><span class="ja">暑さ寒さと、エネルギー</span><span class="en">Heat, cold and energy</span></h2>
+    <p><span class="ja">天井も断熱材もない家です。冬の日中は南の硝子戸から入る日射で暖まり、日が傾くと数時間で冷えます。炭火だけの1月、朝6時の室温は平均で約1℃と計算されました。夏は窓を開け放しても、2階の体感温度は最高42℃になります。</span><span class="en">The house has no ceiling and no insulation. Winter sun through the south glazing warms it by day, and the warmth is gone within hours. With charcoal alone, the calculated 6 a.m. temperature in January averages about 1 °C. In summer, even with every window open, the upper floor can feel like 42 °C.</span></p><figure class="sg-fig"><div class="sg-paper"><img src="media/heat.webp" width="1446" height="1428" loading="lazy" alt="熱の出入りの断面図 / Heat flow sections"></div><figcaption><span class="ja">原作の熱の出入り(1日平均、kWh)。上は1月、下は8月。</span><span class="en">Heat flows of the original house (daily mean, kWh). Top: January. Bottom: August.</span></figcaption></figure><div class="sg-tw"><table class="sg-table"><thead><tr><th scope="col"><span class="ja">同じ形・同じ暮らしで比べる</span><span class="en">Same form, same routine</span></th><th scope="col"><span class="ja">原作 1952年</span><span class="en">Original 1952</span></th><th scope="col"><span class="ja">断熱等級5</span><span class="en">Grade 5</span></th><th scope="col"><span class="ja">断熱等級6</span><span class="en">Grade 6</span></th><th scope="col"><span class="ja">パッシブハウス級</span><span class="en">Passive House level</span></th></tr></thead><tbody><tr><th scope='row'><span class="ja">暖房の熱 kWh/年</span><span class="en">Heating, kWh/yr</span></th><td class=was>7,470</td><td>1,300</td><td>880</td><td>210</td></tr><tr><th scope='row'><span class="ja">冷房の熱(除湿を含む) kWh/年</span><span class="en">Cooling incl. dehumidification, kWh/yr</span></th><td class=was>3,150</td><td>2,370</td><td>2,380</td><td>2,450</td></tr><tr><th scope='row'><span class="ja">外皮の平均熱貫流率 W/㎡K</span><span class="en">Mean envelope U-value, W/m²K</span></th><td class=was>2.87</td><td>0.59</td><td>0.46</td><td>0.32</td></tr></tbody></table></div><p style="margin-top:1.6rem"><span class="ja">在室中の室温を20℃・27℃に保つなら、原作の暖房には断熱等級5の約6倍の熱が要ります(すきま風の見込みで4〜8倍)。ところが冷房は、外皮をパッシブハウス級にしても約4分の3が残ります。大きな窓をそのまま今の家に写すときの課題が、数字で見えてきます。</span><span class="en">Holding 20 °C in winter and 27 °C in summer while occupied, the original needs about six times the heating of a Grade 5 house (four to eight, depending on air leakage). Cooling is another matter: even a Passive House-level envelope still needs about three quarters of it. The numbers show what is at stake in carrying those large windows into a house of today.</span></p>
+  </section>
+  <section class="gk-section" aria-labelledby="s-limit">
+    <h2 class="gk-heading" id="s-limit"><span class="ja">確かめていないこと</span><span class="en">What remains unverified</span></h2>
+    <ul class="sg-list"><li><span class="ja">計算はすべて推定で、実測との照合はしていません。構造・環境の専門家による査読もこれからです。</span><span class="en">All results are calculated estimates, not checked against measurements. Review by structural and environmental specialists is still to come.</span></li><li><span class="ja">色のすべて、東面の窓の高さ、筋違の一部、すきま風の量などは資料がなく、推定です。柱と梁の接合部の形も分かっていません。</span><span class="en">Colours, east window heights, some braces and air leakage are conjecture. The form of the timber joints is unknown.</span></li><li><span class="ja">構造と温熱の数値は2026年12月27日時点の部材表によります。その後に台所の窓の寸法を直しており、再計算は済んでいません。</span><span class="en">Structural and thermal figures use the parts list of 27 December 2026. The kitchen window has since been corrected and the figures not yet recalculated.</span></li><li><span class="ja">温熱はEnergyPlusによる比較計算で、省エネ基準やパッシブハウス認定の公式な判定ではありません。</span><span class="en">The thermal study is a comparative EnergyPlus simulation, not an official assessment under Japanese energy standards or Passive House certification.</span></li><li><span class="ja">このモデルは研究のためのもので、設計・施工・確認申請には使えません。</span><span class="en">The model is for research only and must not be used for design, construction or permit applications.</span></li></ul>
+  </section>
+  <section class="gk-section" aria-labelledby="s-src">
+    <h2 class="gk-heading" id="s-src"><span class="ja">出典</span><span class="en">Sources</span></h2>
+    <ul class="sg-list"><li><span class="ja">原設計: 増沢洵「最小限住居」1952年。寸法は『新建築』1952年7月号の矩計詳細図・平面図(ウェブに掲載された画像)から読み取り、図はすべて新たに作図しました。原図と当時の写真は掲載していません。</span><span class="en">Original design: Makoto Masuzawa, Minimum House, 1952. Dimensions were read from the section and plans in <i>Shinkenchiku</i>, July 1952 (images found online). All drawings here are newly made; the original drawings and photographs are not reproduced.</span></li><li><span class="ja">細部の照合: 竣工当時の写真(ウェブ・書籍に掲載されたもの)。</span><span class="en">Details were checked against published photographs from the time of completion.</span></li><li><span class="ja">歴史的建築のBIM化の先行研究の例: <a href="https://journals.ub.uni-heidelberg.de/index.php/dah/article/viewFile/32544/43445">Boeykens, Maekelberg, De Jonge「(Re-)Creating the past」</a></span><span class="en">On BIM for historical reconstruction, see for example <a href="https://journals.ub.uni-heidelberg.de/index.php/dah/article/viewFile/32544/43445">Boeykens, Maekelberg and De Jonge, “(Re-)Creating the past”</a></span></li><li><span class="ja">気象: 東京の標準年の気象データを、気象庁の平年値(1991〜2020年)に合わせて加工しました。</span><span class="en">Weather: a Tokyo typical year, adjusted to Japan Meteorological Agency normals (1991–2020).</span></li></ul><p class="sg-credit"><span class="ja">復元考証・解析: 宮本好信+大蓮玄人(Claude Opus)　2026年</span><span class="en">Reconstruction and analysis: Yoshinobu Miyamoto + Kurodo Ohasu (Claude Opus), 2026</span></p>
+  </section>
+  <div class="sg-end"></div>
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="../" class="footer-email">&larr; res-miyamoto.com</a>
+    </div>
+    <p class="copyright">&copy; 2026 Miyamoto</p>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btns = document.querySelectorAll('[data-set-lang]');
+      function apply(l) {
+        root.setAttribute('data-lang', l);
+        root.lang = l;
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute('aria-pressed', btns[i].dataset.setLang === l ? 'true' : 'false');
+        }
+      }
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener('click', function () {
+          var l = this.dataset.setLang;
+          apply(l);
+          try { localStorage.setItem('gkos_lang', l); } catch (e) {}
+          document.dispatchEvent(new CustomEvent('op-lang', { detail: l }));
+        });
+      }
+      apply(root.getAttribute('data-lang') || 'ja');
+    })();
+    // 歩行体験は押したときに読み込む
+    (function () {
+      var w = document.getElementById('walk'), b = w.querySelector('button');
+      b.addEventListener('click', function () {
+        var f = document.createElement('iframe'); f.src = 'walk/?lang=' + document.documentElement.lang; f.title = '最小限住居を歩く / Walkthrough'; f.setAttribute('allow', 'fullscreen; gyroscope; accelerometer'); w.appendChild(f); b.remove(); f.focus();
+      });
+      // 言語の切り替えを、歩行体験の画面と互いに伝える
+      document.addEventListener('op-lang', function (e) { var f = w.querySelector('iframe'); if (f) f.contentWindow.postMessage({ gkosLang: e.detail }, location.origin); });
+      window.addEventListener('message', function (e) {
+        if (e.origin !== location.origin || !e.data || !/^(ja|en)$/.test(e.data.gkosLang) || e.data.gkosLang === document.documentElement.lang) return;
+        var t = document.querySelector('[data-set-lang="' + e.data.gkosLang + '"]'); if (t) t.click();
+      });
+    })();
+  </script>
+
+</body>
+</html>

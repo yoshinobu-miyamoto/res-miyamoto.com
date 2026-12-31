@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>増沢洵 最小限住居 1952 一人称で歩く</title>
+<meta name="claude:search" content="増沢洵の自邸「最小限住居」(1952年)の復元モデルの中と外を、一人称で歩いて回る立体ページ。吹抜の居間、階段、書斎、家事室、寝室、水まわり。原図の寸法による。名作住宅、9坪ハウスの原型、ウォークスルー。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--ink:#1d1f20;--paper:#fffdf8;--wood:#8a5a34;--line:#d8d0c2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#c9dcea;color:var(--ink);font:16px/1.5 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif}
+canvas{display:block;touch-action:none}#v{position:fixed;inset:0;width:100%;height:100%;cursor:grab}#v:active{cursor:grabbing}
+button,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--wood);color:#fff;border-color:var(--wood)}
+:focus-visible{outline:3px solid #1f6fb2;outline-offset:2px}
+.p{position:fixed;background:var(--paper);border-radius:8px;box-shadow:0 1px 8px #0003}
+#t{left:12px;top:12px;padding:8px 14px}#t h1{font-size:17px;margin:0;line-height:1.3}#t p{margin:0;font-size:13px}
+#tools{position:fixed;right:12px;top:12px;display:flex;gap:8px}
+#map{right:12px;top:66px;padding:8px}#map canvas{width:180px;height:216px}#map p{margin:4px 0 0;font-size:13px;text-align:center}
+#set{right:12px;top:66px;padding:14px;width:min(320px,calc(100vw - 24px));display:grid;gap:12px;max-height:calc(100dvh - 150px);overflow:auto}
+#sd .r{margin-top:6px;align-items:center}#sd .r span{flex:0 0 58px;font-size:14px}#sd .r button{font-size:14px}#set b{display:block;font-size:14px;margin-bottom:4px}#set .r{display:flex;gap:6px}#set .r button{flex:1;padding:0 6px}#set input{width:100%;height:32px;accent-color:var(--wood)}#set small{font-size:13px;display:block}
+#go{position:fixed;left:0;right:0;bottom:0;padding:10px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#go button{flex:none;box-shadow:0 1px 6px #0003}
+#joy{position:fixed;left:18px;bottom:76px;width:116px;height:116px;border-radius:50%;background:#fffdf8b0;border:1px solid #fff;touch-action:none;display:none}
+#joy i{position:absolute;left:36px;top:36px;width:44px;height:44px;border-radius:50%;background:var(--wood)}
+#load{inset:auto 0 0 0;top:auto;border-radius:0;padding:22px 20px 26px}#load b{font-size:22px;display:block}#bar{height:8px;background:var(--line);margin-top:12px;border-radius:4px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--wood)}
+html[lang=en] #t h1{max-width:19em}html[lang=en] #sd .r span{flex-basis:76px;font-size:13px}html[lang=en] #set .r button{font-size:13px;line-height:1.2}#hint{left:50%;transform:translateX(-50%);bottom:76px;padding:8px 14px;font-size:14px;max-width:calc(100vw - 24px)}
+#fade{position:fixed;inset:0;background:#fffdf8;opacity:0;pointer-events:none;transition:opacity .16s}
+[hidden]{display:none!important}
+@media(pointer:coarse){#joy{display:block}#hint{bottom:206px}}
+@media(max-width:560px){#t p{display:none}#t h1{font-size:15px}#t{top:64px;max-width:calc(100vw - 24px)}#tools button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="v" tabindex="0" aria-label="家の中を歩く画面。矢印キーかWASDで移動、ドラッグで見回す"></canvas><div id="fade"></div>
+<div class="p" id="t"><h1>増沢洵「最小限住居」1952年 復元</h1><p id="where">読み込み中</p></div>
+<div id="tools"><button id="bl" lang="en">English</button><button id="bm" aria-pressed="false">平面図</button><button id="bs" aria-pressed="false">設定</button></div>
+<div class="p" id="map" hidden><canvas width="360" height="432" aria-label="現在の階の平面図。押した場所へ移動"></canvas><p id="mf"></p></div>
+<div class="p" id="set" hidden>
+<div><b>図法</b><div class="r" id="proj"><button data-p="0" aria-pressed="true">二点透視</button><button data-p="1" aria-pressed="false">三点透視</button></div><small id="pn"></small></div>
+<div><b>目の高さ</b><div class="r" id="eye"><button data-e="1.15" aria-pressed="true">着座 1,150</button><button data-e="1.55" aria-pressed="false">立位 1,550</button></div></div>
+<div id="sd"><b>建具</b></div>
+<div><b>季節</b><div class="r" id="sea"><button data-d="23.4" aria-pressed="false">夏至</button><button data-d="0" aria-pressed="true">春秋分</button><button data-d="-23.4" aria-pressed="false">冬至</button></div></div>
+<div><label for="hr"><b>時刻 <span id="ht"></span></b></label><input id="hr" type="range" min="7" max="17" step="0.25" value="10"><small id="sun"></small></div>
+<div><label for="fov"><b>画角 <span id="ft"></span></b></label><input id="fov" type="range" min="45" max="100" step="1" value="78"></div>
+<button id="lv">水平線を標準の位置に戻す</button>
+<small>日射は東京の緯度の計算で、晴天の目安です。室内の反射光は近似です。色、東と北の窓の桟割り、家具の一部の高さは推定で、寸法は1952年の矩計図と平面図によります。</small></div>
+<nav id="go" aria-label="見る場所"></nav>
+<div id="joy" aria-hidden="true"><i></i></div>
+<div class="p" id="hint" hidden></div>
+<div class="p" id="load"><b id="lt">家を組み立てています</b><span id="ls">部品を読み込み中</span><div id="bar"><i></i></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+const $=i=>document.getElementById(i);
+// ---- 英語表示。文字は日本語で書き、表示のところで訳に置き換える(元の文は残す)。訳のない文があれば window.__noEn に入る
+const EN={'増沢洵「最小限住居」1952年 復元':'The Minimum House, Makoto Masuzawa, 1952 — reconstruction','読み込み中':'Loading','平面図':'Plan','設定':'Settings','図法':'Projection','二点透視':'Two-point','三点透視':'Three-point','目の高さ':'Eye level','着座 1,150':'Seated 1,150','立位 1,550':'Standing 1,550','建具':'Doors and windows','季節':'Season','夏至':'Jun solstice','春秋分':'Equinox','冬至':'Dec solstice','時刻':'Time','画角':'Field of view','水平線を標準の位置に戻す':'Reset the horizon',
+'家を組み立てています':'Assembling the house','部品を読み込み中':'Loading parts','表示できませんでした':'Could not display the house','立体表示の部品を読み込めません。通信を確かめて、開き直してください。':'The 3D library could not be loaded. Check your connection and reload.','建物のデータを読み込めません。開き直してください。':'The building data could not be loaded. Please reload.','この端末では立体表示(WebGL)を使えません。':'This device does not support WebGL 3D graphics.',
+'日射は東京の緯度の計算で、晴天の目安です。室内の反射光は近似です。色、東と北の窓の桟割り、家具の一部の高さは推定で、寸法は1952年の矩計図と平面図によります。':'Sunlight is calculated for the latitude of Tokyo under a clear sky; reflected light indoors is approximate. Colours, the glazing bars of the east and north windows and some furniture heights are conjecture. Dimensions follow the 1952 section and plans.',
+'前庭':'Front garden','スノコ':'Slatted terrace','居間':'Living room','食卓と台所':'Table and kitchen','吹抜を見上げる':'Up through the void','台所':'Kitchen','寝室':'Bedroom','洗面':'Washroom','階段の上':'Top of the stair','居間の見下ろし':'Down to the living room','書斎':'Study','家事室':'Utility room',
+'屋外':'Outdoors','階段':'Stair','2階 書斎':'Upper floor, study','2階 家事室':'Upper floor, utility room','1階 寝室':'Ground floor, bedroom','1階 浴室':'Ground floor, bathroom','1階 便所':'Ground floor, WC','1階 洗面':'Ground floor, washroom','1階 台所':'Ground floor, kitchen','1階 居間(吹抜)':'Ground floor, living room (double height)',
+'日の出前・日没後':'Before sunrise or after sunset','補正なし。カメラを上下に傾けるので、鉛直線が上か下の消点に集まります。':'Uncorrected. The camera tilts, so vertical lines converge above or below.','あおり補正あり。鉛直線は平行です。上下の見回しは、レンズを上下にずらして行います。':'Lens shift on: vertical lines stay parallel. Looking up or down shifts the lens instead of tilting the camera.',
+'左下の丸で歩く。画面をなぞって見回す。障子・硝子戸・フスマ・板戸は、どれも押すと動きます。室内の戸は近づいても開きます。':'Walk with the round pad at lower left. Swipe to look around. Tap any shoji, window or door to move it; indoor doors also open as you approach.','WASDか矢印キーで歩く。ドラッグで見回す。障子・硝子戸・フスマ・板戸は、どれも押すと動きます。室内の戸は近づいても開きます。':'Walk with WASD or the arrow keys. Drag to look around. Click any shoji, window or door to move it; indoor doors also open as you approach.',
+'1階 障子':'Ground shoji','1階 硝子':'Ground glass','2階 障子':'Upper shoji','2階 硝子':'Upper glass','ほかの窓':'Others','西を開く':'Open W','東を開く':'Open E','閉める':'Close','開く':'Open',
+'家の中を歩く画面。矢印キーかWASDで移動、ドラッグで見回す':'Walkthrough view. Move with the arrow keys or WASD; drag to look around','現在の階の平面図。押した場所へ移動':'Plan of the current floor. Click a spot to go there','見る場所':'Viewpoints'},
+NM={'2階の南の硝子戸':'the upper south glass sash','2階の南の障子':'the upper south shoji','フスマ':'the fusuma','便所と洗面の引戸':'the sliding door between WC and washroom','便所の引戸':'the WC sliding door','便所の窓硝子戸':'the WC window','勝手口の戸':'the kitchen door','台所の窓硝子戸':'the kitchen window','寝室の北の硝子戸':'the north bedroom window','寝室の北の障子':'the north bedroom shoji','押入の戸':'the closet door','書斎の北の硝子戸':'the north study window','書斎の北の障子':'the north study shoji','書斎の東西の硝子戸':'the side study window','書斎の東西の障子':'the side study shoji','洋ダンスのフスマ':'the wardrobe door','浴室の引戸':'the bathroom sliding door','浴室の窓硝子戸':'the bathroom window','1階の障子':'the ground-floor shoji','1階の硝子戸':'the ground-floor glass door','2階の障子':'the upper shoji','2階の硝子戸':'the upper glass sash'},
+DIR={'東':'east','西':'west','南':'south','北':'north'},CAP=s=>s[0].toUpperCase()+s.slice(1),
+RX=[[/^([\d.]+) MB を読み込みました$/,m=>m[1]+' MB loaded'],[/^太陽の高さ (-?\d+)度。(南の窓に日が差します|南の窓に日は差しません)$/,m=>`Sun ${m[1]}° above the horizon. ${/ません/.test(m[2])?'No direct sun on':'Sun reaches'} the south windows.`],[/^(\d+)度$/,m=>m[1]+'°'],[/^([12])階　押した所へ移動$/,m=>(m[1]==='1'?'Ground':'Upper')+' floor. Click to go there'],
+[/^(.+)は、ほかの戸に当たって動きません。$/,m=>NM[m[1]]&&CAP(NM[m[1]])+' is blocked by another panel.'],[/^(.+)を(?:([東西南北])へ動かしました。|(開け|閉め)ました。)(同じ溝の戸をよけました。)?(残っているのは外側の硝子戸です。)?$/,m=>NM[m[1]]&&(m[2]?'Moved ':m[3]==='開け'?'Opened ':'Closed ')+NM[m[1]]+(m[2]?' '+DIR[m[2]]:'')+'.'+(m[4]?' Another panel in the same groove made way.':'')+(m[5]?' The outer glass door is still there.':'')]],
+JA=/[ぁ-んァ-ン一-龥]/,noEn=window.__noEn=new Set(),en1=s=>{const k=s.trim();let r=EN[k];for(const[x,f]of RX){if(r)break;const m=k.match(x);if(m)r=f(m)}if(!r)noEn.add(k);return r?s.replace(k,()=>r):s};
+let lang='ja';const LQ=new URLSearchParams(location.search).get('lang');try{lang=localStorage.getItem('gkos_lang')||(/^ja\b/i.test(navigator.language||'')?'ja':'en')}catch{}if(LQ==='ja'||LQ==='en')lang=LQ;
+const JT=new WeakMap(),trT=n=>{if(JA.test(n.data))JT.set(n,n.data);const j=JT.get(n);if(j===undefined)return;const v=lang==='en'?en1(j):j;if(n.data!==v)n.data=v},trE=e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)if(!/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))trT(n)};
+const JTT=document.title,bl=$('bl'),setLang=l=>{lang=l;document.documentElement.lang=l;document.title=l==='en'?'The Minimum House, 1952 — first-person walkthrough':JTT;trE(document.body);for(const e of document.querySelectorAll('[aria-label]')){e.dataset.ja??=e.getAttribute('aria-label');e.setAttribute('aria-label',l==='en'?en1(e.dataset.ja):e.dataset.ja)}bl.lang=l==='en'?'ja':'en';bl.firstChild.data=l==='en'?'\u65e5\u672c\u8a9e':'English';JT.delete(bl.firstChild)};
+new MutationObserver(L=>{for(const m of L){if(m.target===bl||m.target.parentNode===bl)continue;if(m.type==='characterData')trT(m.target);else for(const n of m.addedNodes)n.nodeType===3?trT(n):n.nodeType===1&&trE(n)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+bl.onclick=()=>{const l=lang==='en'?'ja':'en';try{localStorage.setItem('gkos_lang',l)}catch{}setLang(l);if(parent!==window)parent.postMessage({gkosLang:l},location.origin)};
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&/^(ja|en)$/.test(e.data.gkosLang)&&e.data.gkosLang!==lang)setLang(e.data.gkosLang)});setLang(lang);
+const fail=m=>{$('load').hidden=false;$('lt').textContent='表示できませんでした';$('ls').textContent=m};
+let THREE;
+try{THREE=await import('three')}catch(e){fail('立体表示の部品を読み込めません。通信を確かめて、開き直してください。');throw e}
+// ---- データ
+let D;
+try{
+  const r=await fetch('model.json');if(!r.ok)throw Error(r.status);
+  const rd=r.body.getReader(),parts=[];let n=0;const total=12140838;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('bar').firstChild.style.width=Math.min(100,n/total*100)+'%';$('ls').textContent=(n/1e6).toFixed(1)+' MB を読み込みました'}
+  D=JSON.parse(await new Blob(parts).text());
+}catch(e){fail('建物のデータを読み込めません。開き直してください。');throw e}
+const buf=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const W=D.W/1000,mob=matchMedia('(pointer:coarse)').matches;
+// ---- 描画の準備
+const cv=$('v');let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){fail('この端末では立体表示(WebGL)を使えません。');throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,mob?1.75:2));R.toneMapping=THREE.AgXToneMapping;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.03,140);sc.add(cam);
+// 建物の座標(x東,y北,z上 mm) → 画面の座標(m)
+const V3=(x,y,z)=>new THREE.Vector3(x/1000,z/1000,-y/1000);
+// ---- 材料: 1つの材料で、頂点の番号ごとに木目・床板・穴あき合板を描き分ける
+const nm=D.mats.length,lin=h=>new THREE.Color(h);
+const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),im=x.createImageData(512,512);let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const row=[3,7,17,41,97].map(n=>Array.from({length:n},rnd)),wob=Array.from({length:8},rnd);
+  for(let j=0;j<512;j++)for(let i=0;i<512;i++){const w=Math.sin(i/512*6.283+wob[0]*6)*6+Math.sin(i/512*12.566+wob[1]*6)*3,u=((j+w+512)%512)/512;let v=0,a=.5;for(const r of row){const p=u*r.length,k=Math.floor(p),f=p-k,q=f*f*(3-2*f);v+=a*(r[k%r.length]*(1-q)+r[(k+1)%r.length]*q);a*=.62}
+    const o=(j*512+i)*4;im.data[o]=im.data[o+1]=im.data[o+2]=Math.max(0,Math.min(255,(v/1.2+(rnd()-.5)*.07)*255));im.data[o+3]=255}
+  x.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t})();
+const U={uA:{value:D.mats.map(m=>lin(m[3]))},uB:{value:D.mats.map(m=>lin(m[4]))},uT:{value:D.mats.map(m=>new THREE.Vector3(m[1],m[2],m[5]))},uG:{value:grain},uAmb:{value:1.25},uBnc:{value:1}};
+const mat=new THREE.MeshStandardMaterial({roughness:1,metalness:0,shadowSide:THREE.FrontSide}); // 影は日の当たる側の面で作る(裏の面で作ると、薄い屋根のすぐ下に日が漏れる)
+
+mat.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+  s.vertexShader='attribute vec4 aC;attribute vec2 aM;flat varying float vM;varying float vTn;varying vec4 vC;varying vec3 vP;varying vec3 vNn;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvM=aM.x;vTn=aM.y/255.;vC=pow(aC,vec4(2.2))*4.;vP=vec3(position.x,-position.z,position.y);vNn=vec3(normal.x,-normal.z,normal.y);');
+  s.fragmentShader=`flat varying float vM;varying float vTn;varying vec4 vC;varying vec3 vP;varying vec3 vNn;uniform vec3 uA[${nm}];uniform vec3 uB[${nm}];uniform vec3 uT[${nm}];uniform sampler2D uG;uniform float uAmb,uBnc;
+float h1(float a){return fract(sin(a*12.9898)*43758.5453);}
+`+s.fragmentShader.replace('#include <color_fragment>',`int mi=int(vM+.5);vec3 T=uT[mi],cA=uA[mi],cB=uB[mi],nA=abs(vNn);vec3 col=cA;
+if(T.x>.5){float al,ac;if(T.y<.5){al=vP.x;ac=nA.y>nA.z?vP.z:vP.y;if(nA.x>.7){al=vP.z*4.;ac=vP.y;}}else if(T.y<1.5){al=vP.y;ac=nA.x>nA.z?vP.z:vP.x;if(nA.y>.9){al=vP.z*4.;ac=vP.x;}}else{al=vP.z;ac=nA.x>nA.y?vP.y:vP.x;if(nA.z>.7){al=vP.y*4.;ac=vP.x;}}
+ float tn=vTn,ln=0.;if(T.x>1.5&&T.x<2.5){float r=floor(vP.y/.09),o=h1(r)*1.82,b=floor((vP.x+o)/1.82);tn=h1(r*7.+b*3.1);vec2 e=vec2(abs(fract((vP.x+o)/1.82)-.5)*1.82-.91,abs(fract(vP.y/.09)-.5)*.09-.045);float d=-max(e.x,e.y),w=max(fwidth(vP.y),fwidth(vP.x));ln=(1.-smoothstep(.0006,.0014+w,d))*min(1.,.0016/w+.15);}
+ float g=texture2D(uG,vec2(al*.22+tn*5.3,ac*1.9+tn*7.7)).r;col=mix(cA,cB,smoothstep(.22,.78,g))*(.86+.28*tn);col=mix(col,vec3(.07,.045,.025),ln*.8);
+ if(T.x>2.5){vec2 q=fract(vP.xy/.015)-.5;float w=max(fwidth(vP.x),fwidth(vP.y))/.015,ho=1.-smoothstep(.167-w*.5,.167+w*.5,length(q));col*=1.-.9*mix(ho,.087,clamp(w*1.3-.35,0.,1.));}}
+diffuseColor.rgb=col;`).replace('#include <roughnessmap_fragment>','float roughnessFactor=T.z;').replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.indirectDiffuse=diffuseColor.rgb*(vC.rgb*vec3(1.08,1.,.9)*uAmb+vC.a*uBnc*vec3(1.08,1.,.9));reflectedLight.indirectSpecular=vec3(0.);').replace('#include <emissivemap_fragment>','if(mi==57)totalEmissiveRadiance+=vec3(1.4,1.25,1.);if(mi==56)totalEmissiveRadiance+=vec3(.52,.505,.45)*(.4+.6*uBnc);')};
+let solidMesh,IX;const geo=(pos,nor,aM,aC,idx)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3,true));g.setAttribute('aM',new THREE.BufferAttribute(aM,2));g.setAttribute('aC',new THREE.BufferAttribute(aC,4,true));if(idx)g.setIndex(new THREE.BufferAttribute(idx,1));return g};
+{const p=new Int16Array(buf(D.pos)),n=new Int8Array(buf(D.nor)),m=new Uint8Array(buf(D.mat)),t=new Uint8Array(buf(D.tint)),b=new Uint8Array(buf(D.bake)),N=D.n,P=new Float32Array(N*3),Q=new Int8Array(N*3),M=new Uint8Array(N*2);
+ for(let i=0;i<N;i++){P[i*3]=p[i*3]/2000;P[i*3+1]=p[i*3+2]/2000;P[i*3+2]=-p[i*3+1]/2000;Q[i*3]=n[i*3];Q[i*3+1]=n[i*3+2];Q[i*3+2]=-n[i*3+1];M[i*2]=m[i];M[i*2+1]=t[i]}
+ const o=new THREE.Mesh(geo(P,Q,M,b,(IX=new Uint32Array(buf(D.idx))).subarray(0,D.st)),mat);o.castShadow=o.receiveShadow=true;sc.add(o);solidMesh=o}
+// ---- ガラスと動く建具
+const gm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:'varying vec3 a,b;void main(){vec4 w=modelMatrix*vec4(position,1.);a=normalize(mat3(modelMatrix)*normal);b=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+  fragmentShader:'varying vec3 a,b;void main(){float f=pow(1.-abs(dot(normalize(a),normalize(b))),4.);gl_FragColor=vec4(mix(vec3(.62,.72,.74),vec3(.72,.82,.9),f),.07+.5*f);}'});
+const pane=(q)=>{const c=V3((q[0]+q[3])/2,(q[1]+q[4])/2,(q[2]+q[5])/2),h=q[3]-q[0]>q[4]-q[1],o=new THREE.Mesh(new THREE.PlaneGeometry((h?q[3]-q[0]:q[4]-q[1])/1000,(q[5]-q[2])/1000),gm);o.position.copy(c);if(!h)o.rotation.y=Math.PI/2;return o};
+const tri=q=>{const h=q[3]>q[0],g=new THREE.BufferGeometry().setFromPoints([V3(q[0],q[1],q[2]),V3(q[3],q[4],q[2]),V3(q[3],q[4],q[6]),V3(q[0],q[1],q[5])]);g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();return new THREE.Mesh(g,gm)};
+D.glass.forEach(q=>sc.add(q.length>6?tri(q):pane(q)));
+const no=s=>D.mats.findIndex(m=>m[0]===s),db=D.door_bake.map(v=>Math.round(255*Math.pow(Math.min(1,v/4),1/2.2)));
+const solid=(x1,y1,z1,x2,y2,z2,m,t=.5)=>{const g=new THREE.BoxGeometry((x2-x1)/1000,(z2-z1)/1000,(y2-y1)/1000);g.translate((x1+x2)/2000,(z1+z2)/2000,-(y1+y2)/2000);const n=g.attributes.position.count,M=new Uint8Array(n*2),C=new Uint8Array(n*4);for(let i=0;i<n;i++){M[i*2]=no(m);M[i*2+1]=t*255;C.set(db,i*4)}
+  g.setAttribute('aM',new THREE.BufferAttribute(M,2));g.setAttribute('aC',new THREE.BufferAttribute(C,4,true));const o=new THREE.Mesh(g,mat);o.castShadow=o.receiveShadow=true;return o};
+const doors=D.doors.map((d,i)=>{const G=new THREE.Group(),piv=d.h?V3(d.a,d.c,0):V3(d.c,d.a,0),add=(s,t,u,v,z1,z2,m)=>{const o=d.h?solid(s,u,z1,t,v,z2,m,(i*.37)%1):solid(u,s,z1,v,t,z2,m,(i*.37)%1);o.position.copy(piv).negate();G.add(o)};
+  piv.y=d.tz/1000;const g=new THREE.BufferGeometry(),q0=solidMesh.geometry.attributes;for(const k in q0)g.setAttribute(k,q0[k]);g.setIndex(new THREE.BufferAttribute(IX.subarray(d.ix[0],d.ix[0]+d.ix[1]),1));g.boundingSphere=new THREE.Sphere(d.h?V3((d.a+d.b)/2,d.c,(d.z1+d.z2)/2):V3(d.c,(d.a+d.b)/2,(d.z1+d.z2)/2),Math.hypot(d.b-d.a,d.z2-d.z1)/2000+.1);const o=new THREE.Mesh(g,mat);o.castShadow=o.receiveShadow=true;o.position.copy(piv).negate();G.add(o);d.panes.forEach(q=>{const p=q.length>6?tri(q):pane(q);p.position.sub(piv);G.add(p)});
+  G.position.copy(piv);sc.add(G);return{d,G,piv,k:0,on:0,near:false,cx:d.h?(d.a+d.b)/2:d.c,cy:d.h?d.c:(d.a+d.b)/2}});
+// ---- 外まわり(架空の敷地)
+sc.add(new THREE.HemisphereLight('#dbe9f7','#7d8560',1.5));
+const sun=new THREE.DirectionalLight('#fff0d6',4.2);sun.castShadow=true;sun.shadow.mapSize.set(mob?2048:4096,mob?2048:4096);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:60});sun.shadow.bias=-.0001;sun.shadow.normalBias=.012;sun.target.position.set(W/2,1.8,-W/2);sc.add(sun,sun.target);
+{const tex=(w,f)=>{const c=document.createElement('canvas');c.width=c.height=w;f(c.getContext('2d'),w);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+ const gt=tex(512,(x,w)=>{x.fillStyle='#7f8a55';x.fillRect(0,0,w,w);for(let i=0;i<9000;i++){x.fillStyle=['#74804b','#8b9560','#6b7844','#969d6c'][i%4];x.globalAlpha=.35;x.fillRect(Math.random()*w,Math.random()*w,2,5)}});gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(60,60);gt.anisotropy=8;
+ const f=new THREE.Mesh(new THREE.CircleGeometry(90,48),new THREE.MeshStandardMaterial({map:gt,roughness:1}));f.rotation.x=-Math.PI/2;f.position.y=-.01;f.receiveShadow=true;sc.add(f);
+ const lf=(x,cx,cy,r,n,cols)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,d=r*Math.sqrt(Math.random());x.fillStyle=cols[Math.random()*cols.length|0];x.save();x.translate(cx+d*Math.cos(a),cy+d*Math.sin(a)*.9);x.rotate(Math.random()*6);x.beginPath();x.ellipse(0,0,5.5,2.6,0,0,7);x.fill();x.restore()}};
+ const tt=[0,1,2].map(()=>tex(512,(x,w)=>{x.fillStyle='#4a4238';for(let i=0;i<4;i++)x.fillRect(w*(.38+i*.08),w*.6,6,w*.4);for(let i=0;i<64;i++){const u=1-i/64,q=Math.sin(3.14*Math.min(.62,.12+.85*u))**.7;lf(x,w*(.5+(Math.random()-.5)*.78*q),w*(.09+.86*u),w*(.05+Math.random()*.05),150,u>.6?['#2c4022','#364e29','#3f5a2c']:u>.3?['#3f5a2c','#4a6633','#36502a','#587339']:['#587339','#6a8447','#4a6633','#7c9455'])}}));
+ for(let i=0;i<96;i++){const a=i/96*6.283+(Math.random()-.5)*.05,d=26+Math.random()*12,s=5+Math.random()*4,m=new THREE.Mesh(new THREE.PlaneGeometry(s*1.15,s),new THREE.MeshBasicMaterial({map:tt[i%3],alphaTest:.5,side:THREE.DoubleSide,color:new THREE.Color().setScalar(.62+Math.random()*.25)}));m.position.set(W/2+d*Math.cos(a),s/2-.15,-W/2+d*Math.sin(a));m.lookAt(W/2,m.position.y,-W/2);sc.add(m)}
+ const L=new THREE.InstancedMesh(new THREE.CircleGeometry(.045,5).scale(1,.55,1),new THREE.MeshStandardMaterial({color:'#7c9548',side:THREE.DoubleSide,roughness:.8}),D.trees.length*2600);let k=0;const o=new THREE.Object3D(),bm=new THREE.MeshStandardMaterial({color:'#6e6051',roughness:1});
+ D.trees.forEach(([x,y],q)=>{const X=x/1000,Z=-y/1000,H=q%2?4.6:5.4,cl=[];for(let i=0;i<3;i++){const a=i*2.1+.4,s=new THREE.Vector3(X+.09*Math.cos(a),0,Z+.09*Math.sin(a)),e=new THREE.Vector3(X+.45*Math.cos(a),H*.9,Z+.45*Math.sin(a)),m=new THREE.Mesh(new THREE.CylinderGeometry(.012,.036,s.distanceTo(e),7),bm);m.position.copy(s).add(e).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),e.clone().sub(s).normalize());m.castShadow=true;sc.add(m)}
+  for(let i=0;i<34;i++){const t=Math.random(),a=Math.random()*6.283,r=1.05*Math.sin(3.14*(.15+.75*t))*(.3+.7*Math.random());cl.push([X+r*Math.cos(a),H*(.5+.5*t),Z+r*Math.sin(a)])}
+  for(let i=0;i<2600;i++){const c=cl[i%34];o.position.set(c[0]+(Math.random()+Math.random()-1)*.42,c[1]+(Math.random()+Math.random()-1)*.32,c[2]+(Math.random()+Math.random()-1)*.42);o.rotation.set(Math.random()*6,Math.random()*6,0);o.scale.setScalar(.7+Math.random()*.7);o.updateMatrix();L.setMatrixAt(k++,o.matrix)}});L.castShadow=true;sc.add(L);
+ const sk=new THREE.Mesh(new THREE.SphereGeometry(120,24,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float h=clamp(normalize(p).y,0.,1.);gl_FragColor=vec4(mix(vec3(.87,.92,.95),vec3(.42,.62,.83),pow(h,.6)),1.);}'}));sk.renderOrder=-1;sc.add(sk)}
+// ---- 歩く: 床の高さと壁(mm)
+const me={x:1500,y:-5200,z:0,yaw:0,hor:1/3,eye:1.15,own:false,p3:false,pit:0},RAD=145;
+const inR=(r,x,y,e=0)=>x>=r[0]-e&&x<=r[2]+e&&y>=r[1]-e&&y<=r[3]+e;
+const hz=(s,y)=>s.z2===undefined?s.z:s.z+(s.z2-s.z)*(y-s.r[1])/(s.r[3]-s.r[1]);
+function floorAt(x,y,z){let b=0;const all=D.surf.filter(s=>inR(s.r,x,y));for(const s of all){const h=hz(s,y);if(h<=z+(s.deck?410:235)&&h>b)b=h}
+  for(const s of all){const h=hz(s,y);if(h>b+1&&h-s.th-b<1650)return null}return b}
+const hit=(x,y,z)=>D.obst.some(o=>o[5]>z+235&&o[2]<z+1650&&Math.hypot(Math.max(o[0]-x,0,x-o[3]),Math.max(o[1]-y,0,y-o[4]))<RAD);
+const lap=(o,x,y,z)=>{const d=o.d,s=d.mv*o.k*o.k*(3-2*o.k);if(d.swing&&o.k>.5)return false;if(!d.h)[x,y]=[y,x];return d.z2>z+235&&d.z1<z+1650&&Math.hypot(Math.max(d.a+s-x,0,x-d.b-s),Math.max(d.c-14-y,0,y-d.c-14))<RAD};
+const shut=(x,y,z)=>doors.some(o=>!o.d.auto&&lap(o,x,y,z)&&!lap(o,me.x,me.y,me.z));
+function step(dx,dy){for(const[a,b]of[[dx,dy],[dx,0],[0,dy]]){if(!a&&!b)continue;const x=me.x+a,y=me.y+b;if(Math.hypot(x-W*500,y-W*500)>15000)continue;const f=floorAt(x,y,me.z);if(f===null||f<me.z-450)continue;if(hit(x,y,Math.max(f,me.z))||shut(x,y,Math.max(f,me.z)))continue;me.x=x;me.y=y;me.z=f;return true}return false}
+// ---- 見る場所: 名前, x, y, 床, 見る先
+const L1=D.FL[0],L2=D.FL[1];
+const PL=[['前庭',1970,-6364,0,2576,606],['スノコ',909,-1364,306,1515,2727],['居間',3394,2303,L1,1212,0],['食卓と台所',1000,1394,L1,4091,1394],['吹抜を見上げる',3212,2000,L1,909,727,-0.02],['台所',4000,909,L1,5303,424],['寝室',3848,2970,L1,1212,5152],['洗面',3394,2394,L1,5303,2212],['階段の上',364,3030,L2,2727,1061],['居間の見下ろし',455,2848,L2,3818,485,0.98],['書斎',3394,3091,L2,758,4545],['家事室',4545,2182,L2,3939,152]];
+$('go').innerHTML=PL.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p[0]}</button>`).join('');
+// 選んだ場面のボタンに色を付ける。見回しても付いたまま、その場所から70cm以上歩いたら消す
+let selGo=-1;const markGo=i=>{if(i===selGo)return;selGo=i;[...$('go').children].forEach((o,j)=>o.setAttribute('aria-pressed',j===i))};const chkGo=()=>{const p=PL[selGo];if(p&&(Math.hypot(me.x-p[1],me.y-p[2])>700||Math.abs(me.z-p[3])>500))markGo(-1)};
+let still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function goTo(p,quick){const f=()=>{markGo(PL.indexOf(p));me.x=p[1];me.y=p[2];me.z=p[3];me.yaw=Math.atan2(p[4]-p[1],p[5]-p[2]);me.own=p[6]!==undefined;me.hor=p[6]??std();me.pit=h2p();$('fade').style.opacity=0;adapt=true};if(quick||still)f();else{$('fade').style.opacity=1;setTimeout(f,170)}}
+$('go').onclick=e=>{const b=e.target.closest('button');if(b){goTo(PL[b.dataset.i]);b.scrollIntoView({inline:'center',block:'nearest',behavior:still?'auto':'smooth'})}};
+const inside=()=>me.x>0&&me.x<D.W&&me.y>0&&me.y<D.W,std=()=>inside()?.4:1/3;
+const room=()=>{const x=me.x/303.03,y=me.y/303.03,z=me.z;if(!inside())return z>250?'スノコ':'屋外';if(z>2300)return y>8.8?'2階 書斎':x>11.8?'2階 家事室':'階段';if(z>L1+150)return'階段';return y>9?(x<13.9?'1階 寝室':y>12?'1階 浴室':'1階 便所'):x>13.9&&y>6?'1階 洗面':x>12?'1階 台所':'1階 居間(吹抜)'};
+// ---- 太陽
+let dec=0,adapt=true;
+function setSun(){const h=+$('hr').value,H=(h-12)*Math.PI/12,la=35.7*Math.PI/180,d=dec*Math.PI/180,up=Math.sin(la)*Math.sin(d)+Math.cos(la)*Math.cos(d)*Math.cos(H),ea=-Math.cos(d)*Math.sin(H),so=Math.sin(la)*Math.cos(d)*Math.cos(H)-Math.cos(la)*Math.sin(d),el=Math.asin(up)*180/Math.PI;
+  sun.position.set(W/2+ea*30,1.8+up*30,-W/2+so*30);sun.visible=up>.02;const lo=Math.max(0,Math.min(1,up/.35));sun.intensity=4.2*(.25+.75*lo)*(up>.02);sun.color.set('#ffd6a0').lerp(new THREE.Color('#fff0d6'),lo);
+  // 南窓に入る日射の割合(軒の出1.0mの影を引く)で、室内の反射光を増減する
+  const sh=so>.02?Math.min(1,Math.max(0,1-Math.max(0,up/so*1.0-.15)/3.94)):0,q=so>.02?so*sh*(.25+.75*lo):0;U.uBnc.value=Math.min(2,q/.52)*(up>.02);
+  $('ht').textContent=Math.floor(h)+':'+String(Math.round(h%1*60)).padStart(2,'0');$('sun').textContent=up>.02?`太陽の高さ ${el.toFixed(0)}度。${so>.02?'南の窓に日が差します':'南の窓に日は差しません'}`:'日の出前・日没後';R.shadowMap.needsUpdate=true}
+$('hr').oninput=setSun;
+const pick=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const o of $(id).children)o.setAttribute('aria-pressed',o===b);f(b.dataset)};
+pick('sea',d=>{dec=+d.d;setSun()});pick('eye',d=>me.eye=+d.e);
+$('fov').oninput=()=>{$('ft').textContent=$('fov').value+'度';size()};$('lv').onclick=()=>{if(me.p3)me.hor=p2h();me.own=false};
+const setP=v=>{if(v!==me.p3){if(v)me.pit=h2p();else me.hor=p2h();me.p3=v}$('pn').textContent=v?'補正なし。カメラを上下に傾けるので、鉛直線が上か下の消点に集まります。':'あおり補正あり。鉛直線は平行です。上下の見回しは、レンズを上下にずらして行います。';for(const o of $('proj').children)o.setAttribute('aria-pressed',(o.dataset.p==='1')===v)};pick('proj',d=>setP(d.p==='1'));
+const tog=(b,p,q,c)=>$(b).onclick=()=>{const s=$(p).hidden;$(p).hidden=!s;$(b).setAttribute('aria-pressed',s);if(s){$(q).hidden=true;$(c).setAttribute('aria-pressed',false)}};tog('bm','map','set','bs');tog('bs','set','map','bm');
+// ---- 操作
+const key={};const mk={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',KeyD:'r',ArrowLeft:'tl',ArrowRight:'tr',KeyQ:'tl',KeyE:'tr'};
+addEventListener('keydown',e=>{if(e.target.matches('input')||!mk[e.code])return;key[mk[e.code]]=1;hide();e.preventDefault()});addEventListener('keyup',e=>{key[mk[e.code]]=0});addEventListener('blur',()=>{for(const k in key)key[k]=0});
+let drag=null;cv.onpointerdown=e=>{if(drag)return;drag={i:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);hide()};
+cv.onpointermove=e=>{if(!drag||e.pointerId!==drag.i)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;me.yaw-=dx/innerWidth*hf*1.15;if(Math.abs(dy)>0&&me.p3){me.pit=Math.max(-1.48,Math.min(1.48,me.pit+dy/innerHeight*cam.fov*Math.PI/180));me.own=true}else if(Math.abs(dy)>0){me.hor=Math.max(-.35,Math.min(1.35,me.hor-dy/innerHeight));me.own=true}};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+cv.addEventListener('wheel',e=>{e.preventDefault();$('fov').value=+$('fov').value+Math.sign(e.deltaY)*3;$('fov').oninput()},{passive:false});
+const jo={x:0,y:0,i:null},J=$('joy'),jm=e=>{const r=J.getBoundingClientRect();let x=(e.clientX-r.left-58)/42,y=(e.clientY-r.top-58)/42;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}jo.x=x;jo.y=y;J.firstChild.style.transform=`translate(${x*36}px,${y*36}px)`};
+J.onpointerdown=e=>{jo.i=e.pointerId;J.setPointerCapture(jo.i);jm(e);hide()};J.onpointermove=e=>{if(e.pointerId===jo.i)jm(e)};J.onpointerup=J.onpointercancel=()=>{jo.i=null;jo.x=jo.y=0;J.firstChild.style.transform=''};
+$('hint').textContent=mob?'左下の丸で歩く。画面をなぞって見回す。障子・硝子戸・フスマ・板戸は、どれも押すと動きます。室内の戸は近づいても開きます。':'WASDか矢印キーで歩く。ドラッグで見回す。障子・硝子戸・フスマ・板戸は、どれも押すと動きます。室内の戸は近づいても開きます。';const hide=()=>setTimeout(()=>{if(!sayT)$('hint').hidden=true},1500);
+// ---- 南の建具: 押した1枚を動かす。設定からは組で動かす
+// 同じ溝の戸: 行き先に別の戸があれば、その戸をよけさせる。どちらの位置でもよけられなければ動かさない
+const span=(o,on)=>[o.d.a+o.d.mv*on,o.d.b+o.d.mv*on],rub=(o,p)=>{if(o===p||o.d.h!==p.d.h||!o.d.mv&&!p.d.mv||Math.abs(o.d.c-p.d.c)>20||Math.min(o.d.z2,p.d.z2)-Math.max(o.d.z1,p.d.z1)<50)return false;const a=span(o,o.on),b=span(p,p.on);return Math.min(a[1],b[1])-Math.max(a[0],b[0])>36};
+function put(o,on){if(o.on===on)return 0;const old=doors.map(p=>p.on);o.on=on;let n=0;const seen=new Set([o]),go=x=>{for(const p of doors)if(rub(x,p)){if(seen.has(p))return false;seen.add(p);p.on^=1;n++;if(!go(p))return false}return true};if(!go(o)){doors.forEach((p,i)=>p.on=old[i]);return -1}return n}
+const south=doors.filter(o=>o.d.tap),isW=o=>!!o.d.west!==!!o.on,sets=[[1,'障子'],[1,'硝子'],[2,'障子'],[2,'硝子']];
+const mark=()=>{for(const b of document.querySelectorAll('#sd button[data-s]')){const[f,k]=sets[b.dataset.s],w=south.filter(o=>o.d.f===f&&o.d.k===k).filter(isW).length;b.setAttribute('aria-pressed',w===+b.dataset.w)}};
+$('sd').insertAdjacentHTML('beforeend',sets.map(([f,k],i)=>`<div class="r"><span>${f}階 ${k}</span><button data-s="${i}" data-w="0">西を開く</button><button data-s="${i}" data-w="1">閉める</button><button data-s="${i}" data-w="2">東を開く</button></div>`).join(''));
+$('sd').insertAdjacentHTML('beforeend','<div class="r"><span>ほかの窓</span><button data-all="1">開く</button><button data-all="0">閉める</button></div>');
+$('sd').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){for(const o of doors)if(!o.d.tap&&!o.d.auto)o.on=0;if(+b.dataset.all)for(const o of doors)if(o.d.op)put(o,1);return}const[f,k]=sets[b.dataset.s],L=south.filter(o=>o.d.f===f&&o.d.k===k),n=+b.dataset.w;let w=L.filter(isW).length;for(const o of L){if(w<n&&!isW(o)){o.on^=1;w++}else if(w>n&&isW(o)){o.on^=1;w--}}mark()};mark();
+const ray=new THREE.Raycaster();let dn=null;
+const tapAt=(X,Y)=>{ray.setFromCamera(new THREE.Vector2(X/innerWidth*2-1,1-Y/innerHeight*2),cam);const h=ray.intersectObjects(doors.map(o=>o.G),true)[0];if(!h)return false;const b=ray.intersectObject(solidMesh,false)[0];if(b&&b.distance<h.distance-.02)return false;let g=h.object;while(g&&!doors.some(o=>o.G===g))g=g.parent;const o=doors.find(o=>o.G===g),n=put(o,o.on^1);mark();if(o.d.tap)say(o);else say2(o,n);return true};
+let sayT;const say2=(o,n)=>{const d=o.d,h=$('hint'),v=(o.on?1:-1)*d.mv;h.textContent=n<0?d.nm+'は、ほかの戸に当たって動きません。':d.nm+'を'+(d.mv?(d.h?(v>0?'東':'西'):(v>0?'北':'南'))+'へ動かしました。':o.on?'開けました。':'閉めました。')+(n>0?'同じ溝の戸をよけました。':'');h.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>{h.hidden=true;sayT=0},3000)};
+const say=o=>{const f=o.d.f,left=south.some(q=>q.d.f===f&&q.d.k==='障子'&&isW(q)===!isW(o)),h=$('hint');h.textContent=f+'階の'+(o.d.k==='障子'?'障子':'硝子戸')+'を'+(isW(o)?'西':'東')+'へ動かしました。'+(o.d.k==='障子'&&!left&&south.some(q=>q.d.f===f&&q.d.k==='硝子'&&isW(q)===!isW(o))?'残っているのは外側の硝子戸です。':'');h.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>{h.hidden=true;sayT=0},3500)};
+cv.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY,t:performance.now()}});cv.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<8&&performance.now()-dn.t<500)tapAt(e.clientX,e.clientY);dn=null});
+// ---- 平面図
+const mc=$('map').querySelector('canvas'),mx=mc.getContext('2d'),MS=.0515,ox=40,oy=312,px=x=>ox+x*MS,py=y=>oy-y*MS;
+function drawMap(){const f2=me.z>2300,z=f2?L2:L1;$('mf').textContent=(f2?'2階':'1階')+'　押した所へ移動';mx.clearRect(0,0,360,432);const box=(o,c,s)=>{mx.fillStyle=c;const a=px(o[0]),b=py(o[4]),w=(o[3]-o[0])*MS,h=(o[4]-o[1])*MS;mx.fillRect(a,b,w,h);if(s){mx.strokeStyle=s;mx.strokeRect(a,b,w,h)}};
+  mx.fillStyle='#f3ead9';mx.fillRect(px(0),py(D.W),D.W*MS,D.W*MS);if(!f2)box([-45,-1833,0,3652,-318,0],'#e4d6bd');else box([667,61,0,3606,2697,0],'#ffffff');box([55,818,0,667,2636,0],'#e9d9ba');mx.strokeStyle='#b39a70';for(let i=0;i<10;i++){mx.beginPath();mx.moveTo(px(55),py(818+i*182));mx.lineTo(px(660),py(818+i*182));mx.stroke()}
+  for(const o of D.obst)if(o[6]===2&&Math.abs(o[2]-z)<5)box(o,'#e6d8be','#b8a27c');for(const o of D.obst)if(o[6]!==2&&o[2]<z+1100&&o[5]>z+1050)box(o,o[6]?'#2b2d2e':'#6fa3bd');
+  for(const o of doors)if((o.d.z1>2450)===f2&&!o.d.tilt&&!(o.d.swing&&o.k>.5)){const s=o.d.mv*o.k,q=[o.d.a+s,o.d.c-18,o.d.b+s,o.d.c+18];box(o.d.h?[q[0],q[1],0,q[2],q[3],0]:[q[1],q[0],0,q[3],q[2],0],o.d.kd==='glass'?'#6fa3bd':'#a87a4a')}
+  const x=px(me.x),y=py(me.y);mx.fillStyle='#c0231a55';mx.beginPath();mx.moveTo(x,y);mx.arc(x,y,52,me.yaw-Math.PI/2-hf/2,me.yaw-Math.PI/2+hf/2);mx.fill();mx.fillStyle='#c0231a';mx.beginPath();mx.arc(x,y,8,0,7);mx.fill()}
+mc.onclick=e=>{const r=mc.getBoundingClientRect(),x=((e.clientX-r.left)/r.width*360-ox)/MS,y=(oy-(e.clientY-r.top)/r.height*432)/MS,z=me.z>2300?L2:L1;let f=floorAt(x,y,z);if(f===null||hit(x,y,f)||(z===L2&&f<2300))return;me.x=x;me.y=y;me.z=f;adapt=true;if(!me.own)me.hor=std()};
+// ---- カメラ: 二点透視は水平を向いたままレンズをずらす。三点透視は画面の中心が同じ所を向くようにカメラを傾ける
+const vt=()=>Math.tan(cam.fov*Math.PI/360),h2p=()=>Math.atan((1-2*me.hor)*vt()),p2h=()=>Math.max(-.35,Math.min(1.35,(1-Math.tan(me.pit)/vt())/2));cam.rotation.order='YXZ';
+let hf=1;function size(){const w=innerWidth,h=innerHeight,a=w/h;R.setSize(w,h,false);hf=+$('fov').value*Math.PI/180;if(a<1)hf=Math.min(hf,2*Math.atan(Math.tan(hf/2)*Math.max(.62,Math.sqrt(a))));cam.aspect=a;cam.fov=2*Math.atan(Math.tan(hf/2)/a)*180/Math.PI;cam.updateProjectionMatrix()}
+addEventListener('resize',size);
+let ze=0,ex=1,last=performance.now(),mt=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tick(dt);requestAnimationFrame(frame)}
+function tick(dt){
+  me.yaw+=((key.tr||0)-(key.tl||0))*1.7*dt;const f=(key.f||0)-(key.b||0)-jo.y,s=(key.r||0)-(key.l||0)+jo.x,l=Math.max(1,Math.hypot(f,s)),v=(inside()?1250:2100)*dt/l,sn=Math.sin(me.yaw),cs=Math.cos(me.yaw);
+  if(f||s){const n=Math.ceil(v*l/40);for(let i=0;i<n;i++)step((sn*f+cs*s)*v/n,(cs*f-sn*s)*v/n)}
+  if(!me.own)me.hor+=(std()-me.hor)*Math.min(1,dt*3);if(!me.own)me.pit=h2p();chkGo();
+  if(adapt)ze=me.z;ze+=(me.z-ze)*Math.min(1,dt*11);const te=inside()?(EXR[room()]||EXI):EXO;ex=adapt?te:ex+(te-ex)*Math.min(1,dt*2.2);adapt=false;R.toneMappingExposure=ex;
+  let mv=false;for(const o of doors){const d=o.d;if(d.auto){const n=Math.hypot(me.x-o.cx,me.y-o.cy)<1050&&Math.abs(me.z-L1)<300;if(n!==o.near){o.near=n;put(o,n?1:0)}}const near=o.on;if(Math.abs(near-o.k)<.002)continue;o.k+=Math.sign(near-o.k)*Math.min(Math.abs(near-o.k),dt*(d.auto?1.9:.8*Math.min(1,2/Math.max(1,Math.abs(d.mv)/900))));mv=true;const e=o.k*o.k*(3-2*o.k);
+    if(d.swing)o.G.rotation.y=-e*1.5*d.swing;else if(d.tilt)o.G.rotation[d.h?'x':'z']=e*d.tilt*Math.PI/180;else if(d.fold){o.G.scale.x=d.h?1-.86*e:1;o.G.scale.z=d.h?1:1-.86*e}else{o.G.position.copy(o.piv);if(d.h)o.G.position.x+=d.mv/1000*e;else o.G.position.z-=d.mv/1000*e}}
+  if(mv)R.shadowMap.needsUpdate=true;
+  cam.position.set(me.x/1000,ze/1000+me.eye,-me.y/1000);cam.rotation.set(me.p3?me.pit:0,-me.yaw,0);cam.projectionMatrix.elements[9]=me.p3?0:1-2*me.hor;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+  R.render(sc,cam);if((mt+=dt)>.12){mt=0;$('where').textContent=room();if(!$('map').hidden)drawMap()}}
+const EXI=2.7,EXO=.95,EXR={'2階 書斎':3.4,'2階 家事室':3.4,'1階 寝室':4.4,'1階 台所':3,'1階 洗面':2.4,'1階 浴室':2,'1階 便所':2.4};
+$('fov').oninput();setSun();setP(false);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({x:me.x,y:me.y,z:me.z,yaw:me.yaw,eye:me.eye,p3:me.p3}));
+const start=s=>{goTo(PL[0],true);if(s&&typeof s.x==='number'){Object.assign(me,{x:s.x,y:s.y,z:s.z,yaw:s.yaw,eye:s.eye});setP(!!s.p3);for(const o of $('eye').children)o.setAttribute('aria-pressed',+o.dataset.e===me.eye)}$('where').textContent=room();$('load').hidden=true;$('hint').hidden=false;requestAnimationFrame(frame)};
+hot?.ready?hot.ready(start):start(hot?.data);
+window.__walk={setP,me,goTo,PL,tick,step,hit,floorAt,doors,R,U,south,tapAt,cam,put,rub};
+</script></body></html>
