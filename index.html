@@ -193,6 +193,27 @@
     </div>
   </section>
 
+  <!-- ===== NEWS: Schröder House 1924 — computational architectural history ===== -->
+  <section class="news fade-in delay-5" aria-labelledby="news-schroder-title">
+    <div class="news-card kit-card">
+      <span class="kit-media">
+        <span class="news-figure kit-film">
+          <video id="schroder-film" src="schroder/hero.mp4" poster="schroder/hero-poster.webp" width="640" height="360" muted loop playsinline preload="none" aria-label="シュレーダー邸の外観、骨組、部材を重ねる様子の無音紹介動画 / Silent preview of the Schröder House: exterior, frame and layers of parts"></video>
+          <button type="button" class="kit-toggle" id="schroder-toggle" aria-label="動画の再生・一時停止 / Play or pause video">再生 / Play</button>
+        </span>
+      </span>
+      <span class="news-body">
+        <span class="news-eyebrow">Computational History <span class="news-eyebrow-jp">計算建築史学</span></span>
+        <span class="news-title" id="news-schroder-title" lang="en" style="letter-spacing:0.06em">The Schröder House, 1924</span>
+        <span class="news-sub">シュレーダー邸 &mdash; 公開資料からのIFC復元</span>
+        <span class="news-desc"><span class="nb">リートフェルトが1924年に建てた家を、</span><span class="nb">公開された図面と写真から、</span><span class="nb">406の部材に組み直す。</span><span class="nb">部材ごとに根拠を書き残し、</span><span class="nb">31の版を重ねた試み。</span></span>
+        <span class="news-desc-en" lang="en">Rietveld’s house of 1924, rebuilt in 406 parts from published drawings and photographs. Each part records its evidence, through 31 versions of the model.</span>
+        <a class="news-cta kit-link" href="schroder/">見る <span class="news-cta-en">Explore</span> <span aria-hidden="true">&rarr;</span></a>
+        <span class="news-credit">原設計 リートフェルト、シュレーダー。研究試行・復元には推定を含みます<br><span lang="en">Original design by Rietveld and Schröder; exploratory research, includes conjecture.</span></span>
+      </span>
+    </div>
+  </section>
+
   <!-- ===== NEWS: GKOS 開発の現状（ヒーロー・作品写真の直後、Hyperfolder の前 → gkos/ の概要ページへ） ===== -->
   <section class="news fade-in delay-5" aria-labelledby="news-gkos-title">
     <a class="news-card" href="gkos/">
@@ -764,6 +785,24 @@
       new IntersectionObserver(function (es) {visible = es[es.length-1].isIntersecting && es[es.length-1].intersectionRatio>=0.35; sync();}, {threshold:0.35}).observe(v);
     } else { visible = true; sync(); }
     label();
+  })();
+</script>
+<script>
+  // Schröder House card: same playback pattern as the Crystal Palace card.
+  (function () {
+    var v = document.getElementById('schroder-film'), b = document.getElementById('schroder-toggle');
+    if (!v || !b) return;
+    var motion = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+    var want = !motion.matches, visible = false, manual = false;
+    function label() { b.textContent = v.paused ? '再生 / Play' : '停止 / Pause'; b.setAttribute('aria-pressed', String(!v.paused)); }
+    function sync() {
+      if (want && visible && !document.hidden && (!motion.matches || manual)) { v.muted = true; var p = v.play(); if (p) p.catch(label); } else v.pause();
+      label();
+    }
+    v.addEventListener('play', label); v.addEventListener('pause', label); v.addEventListener('error', label);
+    b.addEventListener('click', function () { manual = true; want = v.paused; visible = true; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.35 }).observe(v);
   })();
 </script>
 <script src="/assets/analytics.js" defer></script>

@@ -1,0 +1,72 @@
+.sg-title { font-family: 'Noto Serif JP', serif; font-size: clamp(2.2rem, 7vw, 3.8rem); font-weight: 400; letter-spacing: .18em; padding-left: .18em; line-height: 1.25; margin-top: .6rem; }
+html[data-lang="en"] .sg-title { font-family: var(--serif); font-weight: 300; letter-spacing: .06em; padding-left: .06em; }
+.gk-section p { font-size: .95rem; line-height: 1.95; max-width: 44rem; }
+.gk-section p + p { margin-top: .9rem; }
+.sg-fig { margin: 1.6rem 0 0; }
+.sg-fig img, .sg-fig video { display: block; width: 100%; height: auto; border: 1px solid #2a2a2a; }
+.sg-paper { background: #fff; padding: clamp(.5rem, 2vw, 1.4rem); }
+.sg-paper img { border: 0; }
+.sg-fig figcaption { margin-top: .6rem; font-size: .8rem; line-height: 1.75; color: var(--muted); max-width: 48rem; }
+.sg-mid { max-width: 38rem; }
+.sg-steps { list-style: none; margin-top: 1.6rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #2a2a2a; border: 1px solid #2a2a2a; }
+.sg-steps li { background: var(--bg-deep); padding: 1.1rem 1rem; font-size: .84rem; line-height: 1.75; color: var(--muted); }
+.sg-steps b { display: block; margin-bottom: .35rem; font-family: 'Noto Serif JP', serif; font-weight: 500; font-size: 1rem; color: var(--gold); }
+.sg-tw { margin-top: 1.6rem; overflow-x: auto; }
+.sg-table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .86rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.sg-table th, .sg-table td { padding: .65rem .6rem; border-bottom: 1px solid #2a2a2a; text-align: right; font-weight: 400; }
+.sg-table th:first-child { text-align: left; }
+.sg-table thead th { color: var(--gold); font-size: .8rem; }
+.sg-table .was { color: var(--text); font-weight: 500; }
+.sg-table td { color: var(--muted); }
+.sg-walk { position: relative; margin-top: 1.6rem; aspect-ratio: 16 / 10; background: #14171b; border: 1px solid #2a2a2a; overflow: hidden; }
+.sg-walk img, .sg-walk iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.sg-walk button { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: .9rem 1.8rem; min-height: 48px; border: 1px solid var(--gold); background: rgba(17, 17, 17, .88); color: var(--gold); font: inherit; font-size: .95rem; letter-spacing: .12em; cursor: pointer; }
+.sg-walk button:hover, .sg-walk button:focus-visible { background: var(--gold); color: var(--bg-deep); outline: none; }
+.sg-open { margin-top: .7rem; font-size: .8rem; color: var(--muted); }
+.sg-open a, .sg-list a { color: var(--gold); text-underline-offset: .2em; }
+.sg-list { margin: 0; padding-left: 1.2rem; font-size: .88rem; line-height: 1.9; color: var(--muted); max-width: 46rem; }
+.sg-list li + li { margin-top: .5rem; }
+.sg-credit { margin-top: 1.6rem; font-size: .85rem; }
+.sg-end { height: 4rem; }
+@media (max-width: 700px) {
+  .sg-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sg-walk { aspect-ratio: 3 / 4; }
+}
+/* ===== シュレーダー邸で足す分 ===== */
+.sc-draft { background: var(--gold); color: var(--bg-deep); text-align: center; font-size: .85rem; padding: .5rem 1rem; }
+.sc-hero { max-width: 1180px; margin: 0 auto; padding: 1rem 1.5rem 0; }
+.sc-hero figcaption { margin-top: .6rem; font-size: .8rem; line-height: 1.75; color: var(--muted); }
+.sc-cmp { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #2a2a2a; --x: 62%; touch-action: pan-y; }
+.sc-cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sc-cmp img + img { clip-path: inset(0 0 0 var(--x)); }
+.sc-cmp .ln { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--gold); pointer-events: none; }
+.sc-cmp .ln::after { content: '\2194'; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; line-height: 42px; margin: -22px; text-align: center; font-size: 1.2rem; border-radius: 50%; background: var(--bg-deep); color: var(--gold); border: 1px solid var(--gold); }
+.sc-cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 2; }
+.sc-cmp input:focus-visible ~ .ln::after { background: var(--gold); color: var(--bg-deep); }
+.gk-section p a { color: var(--gold); text-underline-offset: .2em; }
+@media (max-width: 700px) {
+  .sc-hero { padding: 1rem 0 0; } .sc-hero figcaption { padding: 0 1.5rem; }
+  .sc-cmp { aspect-ratio: 4 / 3; border-width: 1px 0; }
+}
+.gk-section p.sg-open { font-size: .8rem; line-height: 1.75; color: var(--muted); }
+.gk-section .sc-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.sc-ev { margin-top: 1rem; } .sc-ev .vf-label i { display: inline-block; width: .85rem; height: .85rem; margin-right: .45rem; vertical-align: -.08rem; }
+.e1 { background: #2f7299; } .e2 { background: #a3c3d3; } .e3 { background: #e3ddcf; } .e4 { background: #cc6a35; }
+.sc-small { max-width: 40rem; } .gk-section p.sc-gap { margin-top: 2.2rem; }
+
+/* クリスタルパレスのページと同じ題の組み */
+.cp-title{font-family:var(--serif);font-weight:300;font-size:clamp(1.35rem,3.7vw,2rem);line-height:1.4;letter-spacing:.035em;color:var(--gold);margin:.9rem auto;max-width:35em}
+.cp-author{font-family:var(--serif);font-size:1.05rem;color:var(--muted)}
+.sc-hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sc-hero video{display:block;width:100%;height:auto;border:1px solid #2a2a2a;background:#14171b}
+.sc-note{margin-top:1.3rem;padding:1rem;border:1px solid #2a2a2a;border-left:2px solid var(--gold);color:var(--text);font-size:.88rem;line-height:1.85}
+.sc-six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem 1rem;margin-top:1.6rem}
+.sc-six figure{margin:0;min-width:0}.sc-six img{display:block;width:100%;height:auto;border:1px solid #2a2a2a}
+.sc-six figcaption{margin-top:.45rem;font-size:.82rem;line-height:1.6;color:var(--text)}
+.sc-ver .st{aspect-ratio:16/9;border:1px solid #2a2a2a;background:#b9bcc0;overflow:hidden}.sc-ver .st img{width:100%;height:100%;object-fit:cover;border:0}
+.sc-ver .ct{display:flex;align-items:center;gap:1.1rem;margin-top:.9rem}.sc-ver output{font-family:var(--serif);font-size:1.7rem;line-height:1;color:var(--gold);min-width:4.6rem;font-variant-numeric:tabular-nums lining-nums}
+.sc-ver input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--gold);cursor:pointer}
+.gk-section .sc-ver .vc{margin-top:.2rem;min-height:3.9em;color:var(--text)}
+.sc-cardwrap{margin-top:1.4rem}
+@media (max-width:700px){.sc-six{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-hero video{border-width:1px 0}}
